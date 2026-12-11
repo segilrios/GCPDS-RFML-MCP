@@ -41,6 +41,8 @@ El proyecto utiliza exclusivamente un entorno virtual `.venv` (Python >= 3.11; v
 ### Instalación automática
 ```bash
 ./install.sh
+# Opcionalmente, para instalar también GNU Radio en el sistema (requiere sudo):
+./install.sh --with-gnuradio
 ```
 
 ### Instalación manual paso a paso
@@ -48,8 +50,10 @@ El proyecto utiliza exclusivamente un entorno virtual `.venv` (Python >= 3.11; v
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip setuptools wheel
-python -m pip install 'torch>=2.5,<3' --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e '.[rf,export,optimize,dev]'
+python -m pip install 'torch>=2.5,<3' 'torchaudio>=2.5,<3' --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e '.[rf,export,optimize,streaming,torchsig,dev]'
+# Alternativa equivalente con requirements.txt:
+# python -m pip install -r requirements.txt && python -m pip install -e . --no-deps
 python -m pip check
 ```
 
