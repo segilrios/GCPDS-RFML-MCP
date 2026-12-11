@@ -1,0 +1,116 @@
+{
+  "name": "compact_cnn",
+  "parameters": 11044,
+  "input_shape": [
+    2,
+    128
+  ],
+  "layers": [
+    {
+      "index": 0,
+      "type": "Conv1d",
+      "input": [
+        2,
+        2,
+        128
+      ],
+      "output": [
+        2,
+        32,
+        128
+      ],
+      "parameters": 480
+    },
+    {
+      "index": 1,
+      "type": "ReLU",
+      "input": [
+        2,
+        32,
+        128
+      ],
+      "output": [
+        2,
+        32,
+        128
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 2,
+      "type": "Conv1d",
+      "input": [
+        2,
+        32,
+        128
+      ],
+      "output": [
+        2,
+        64,
+        128
+      ],
+      "parameters": 10304
+    },
+    {
+      "index": 3,
+      "type": "ReLU",
+      "input": [
+        2,
+        64,
+        128
+      ],
+      "output": [
+        2,
+        64,
+        128
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 4,
+      "type": "AdaptiveAvgPool1d",
+      "input": [
+        2,
+        64,
+        128
+      ],
+      "output": [
+        2,
+        64,
+        1
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 5,
+      "type": "Flatten",
+      "input": [
+        2,
+        64,
+        1
+      ],
+      "output": [
+        2,
+        64
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 6,
+      "type": "Linear",
+      "input": [
+        2,
+        64
+      ],
+      "output": [
+        2,
+        4
+      ],
+      "parameters": 260
+    }
+  ],
+  "output_shape": [
+    2,
+    4
+  ]
+}

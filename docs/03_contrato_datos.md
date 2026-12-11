@@ -1,0 +1,19 @@
+# Contrato RF y datasets
+
+Formato interno de clasificación: float32 `[N,2,L]`, I en canal 0, Q en canal 1, etiquetas int64 `[N]`, índice de clase contiguo 0..K-1; `snr_db` float o desconocido (NaN en arrays numéricos, null en JSON), `session_id`, `capture_id`, `start_sample` y `class_map`. Nunca inferir el orden IQ, sample rate, clase o SNR por forma. Validar finite, endianness, tamaño, alineación, frecuencia y anotaciones.
+
+Entrada V1: SigMF (`cf32_le`, `ci8_le`, `ci16_le`, etc. solo soportados expresamente); leer tipo y sample rate de metadata, capturas y anotaciones. GNU Radio File Sink complejo usualmente complex64 nativo, sin metadata: exigir dtype/endianness, sample rate, clase y session_id del operador. NPZ `iq`, `label`, `snr_db`, `session_id`, opcional `capture_id` y `start_sample`; arrays de cadenas unicode, no objetos. NPY/raw continuo con manifiesto. HDF5 chunked y CSV opcionales. Datos reales sin etiquetas sirven para inspección e inferencia, no para training supervisado hasta anotación independiente.
+
+Manifiesto de captura: ver `examples/capture_manifest.json`. Es sidecar propio, no reemplaza SigMF. Registrar source, data_path, metadata_path, sample_rate_hz, center_frequency_hz, dtype, sample_count, modulation, snr_db, snr_source (simulation/measured/estimated/unknown), session_id, seed, pulse shaping, sps, ganancias, fecha, generador/configuración/hashes. Identificar captura completa y offsets; si una captura tiene varias anotaciones etiquetadas, las ventanas no cruzan regiones incompatibles. Archivos incompletos no se registran hasta cierre atómico.
+
+## Pipeline
+1. Importar e identificar captura; inspeccionar IQ temporal, PSD, constelación, potencia, clipping, DC, NaN y metadatos.
+2. Congelar grupos independientes por sesión/realización; clase/SNR estratificado por grupo cuando haya suficientes grupos. Un mismo contenido/derivado no cruza splits (hash y lineage). Validar que todos los grupos sean disjuntos y reportar cobertura; si no hay suficientes, detener y solicitar más capturas.
+3. Dentro de cada split, segmentar longitud L y hop H; validar 1<=H<=L en perfil inicial; descartar o pad final según configuración documentada. Ventanas correlacionadas solo dentro de un split. No concatenar RadioML prewindowed como stream real.
+4. Normalizar por potencia conjunta `x/sqrt(mean(I²+Q²)+eps)`; guardar potencia previa, opción none. Si se usan estadísticas globales, ajustar solo en train, congelarlas y aplicar igual a val/test. Evitar escalas distintas I/Q por defecto. Resample con filtro anti-alias y registrar tasa efectiva. Balanceo solo train, ponderaciones de pérdida o sampler; reportar distribución original.
+5. Augmentations aleatorias solo train: rotación de fase, CFO `exp(j2π Δf n/fs)`, ganancia, AWGN, offset temporal, IQ imbalance y multipath; validar bounds y significado de etiqueta. Para AWGN en señal limpia Pnoise=Psignal/10^(SNRdB/10); ruido complejo con varianza Pnoise/2 por componente. Con ruido previo desconocido, no declarar SNR final exacta. No etiquetar una señal desconocida usando la predicción de la red.
+6. Representaciones: IQ temporal principal; amplitud/fase documentar unwrap; STFT compleja two-sided log-power en V2 (FFT, hop, ventana, center, escala, freq ordering congelados; se pierde fase). FFT magnitud opcional.
+7. DataLoader reproducible con semilla, sampler/generator guardados; cachear trabajo determinístico, no augmentations aleatorias fijas. Índices y hash persistidos. Datasets grandes usar memory mapping/lectura chunked.
+
+## Integración streaming (V3)
+ZMQ/TCP según API real, chunk ID y session ID, secuencia/sample offsets, discontinuidades explícitas. Filtro/remuestreo stateful, ring buffer acotado, cola de inferencia independiente de adquisición; log de drops y subsampling deliberado. Test replay con diferentes tamaños de chunk y mismas ventanas dentro de tolerancia. Nunca declarar pérdida cero sin medir.

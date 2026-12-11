@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "rfml-cnn": {
+      "type": "stdio",
+      "command": "/home/sergiog/Documentos/GCPDS-RFML-MCP/.venv/bin/python",
+      "args": ["-m", "rfml_mcp.server"],
+      "env": {
+        "RFML_WORKSPACE": "/home/sergiog/Documentos/GCPDS-RFML-MCP/workspace",
+        "MPLBACKEND": "Agg"
+      }
+    }
+  }
+}

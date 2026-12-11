@@ -1,0 +1,291 @@
+{
+  "data_source": "synthetic_reference_rf (GNU Radio not installed on host)",
+  "gnuradio_runtime": {
+    "available": false,
+    "python": "/usr/bin/python3",
+    "reason": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from gnuradio import gr; print(gr.version())\n    ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'gnuradio'"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "torch": "2.15.0+cpu",
+    "cuda": false
+  },
+  "smoke_test": {
+    "overfit_loss_decreased": true,
+    "smoke_status": "COMPLETED",
+    "smoke_val_macro_f1": 0.1
+  },
+  "dataset": {
+    "iq_dataset_id": "ds_952b255bf8d1",
+    "stft_dataset_id": "ds_d33c31d3cc5e",
+    "classes": [
+      "BPSK",
+      "QAM16",
+      "QAM64",
+      "QPSK"
+    ],
+    "snr_levels_db": [
+      -10.0,
+      -8.0,
+      -6.0,
+      -4.0,
+      -2.0,
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0
+    ],
+    "splits": {
+      "train": 2048,
+      "validation": 1024,
+      "test": 1024
+    },
+    "split_hash": "9b278074fd25c4bfcea7799bfb57a01194cec1519dee190af5b8c387ad663a70",
+    "leakage_free": true
+  },
+  "validation_comparisons": [
+    {
+      "experiment": "E01_baseline_compact",
+      "run_id": "run_c62eb3dcc3d4",
+      "model_id": "mdl_2b451c3d9c5b",
+      "dataset_id": "ds_952b255bf8d1",
+      "parameters": 11044,
+      "val_accuracy": 0.3008,
+      "val_balanced_accuracy": 0.3008,
+      "val_macro_f1": 0.272
+    },
+    {
+      "experiment": "E02_wider_filters",
+      "run_id": "run_c9010ff2dbeb",
+      "model_id": "mdl_76379a5b64cc",
+      "dataset_id": "ds_952b255bf8d1",
+      "parameters": 24244,
+      "val_accuracy": 0.292,
+      "val_balanced_accuracy": 0.292,
+      "val_macro_f1": 0.2628
+    },
+    {
+      "experiment": "E03_kernel_k3",
+      "run_id": "run_322a02cee29c",
+      "model_id": "mdl_62973f7fb18d",
+      "dataset_id": "ds_952b255bf8d1",
+      "parameters": 6692,
+      "val_accuracy": 0.3037,
+      "val_balanced_accuracy": 0.3037,
+      "val_macro_f1": 0.2628
+    },
+    {
+      "experiment": "E04_deeper_3blocks",
+      "run_id": "run_7cae35808b52",
+      "model_id": "mdl_5e925a6dcc47",
+      "dataset_id": "ds_952b255bf8d1",
+      "parameters": 52260,
+      "val_accuracy": 0.4502,
+      "val_balanced_accuracy": 0.4502,
+      "val_macro_f1": 0.4122
+    },
+    {
+      "experiment": "E05_dropout_bn",
+      "run_id": "run_0efedf7eba79",
+      "model_id": "mdl_7a6936f8af37",
+      "dataset_id": "ds_952b255bf8d1",
+      "parameters": 11236,
+      "val_accuracy": 0.5215,
+      "val_balanced_accuracy": 0.5215,
+      "val_macro_f1": 0.5307
+    },
+    {
+      "experiment": "E06_spectrogram_2d",
+      "run_id": "run_63e8e013ff38",
+      "model_id": "mdl_843400354bd5",
+      "dataset_id": "ds_d33c31d3cc5e",
+      "parameters": 10996,
+      "val_accuracy": 0.293,
+      "val_balanced_accuracy": 0.293,
+      "val_macro_f1": 0.255
+    }
+  ],
+  "iq_comparison_best_run_id": "run_0efedf7eba79",
+  "iq_vs_stft_identical_split": true,
+  "optuna": {
+    "study_id": "study_d1004e9dc6f2",
+    "best_trial": {
+      "trial_number": 2,
+      "value": 0.283154,
+      "params": {
+        "optimizer.lr": 0.0005613275960596988,
+        "template.blocks": 2,
+        "template.filters": 48,
+        "template.kernel_size": 5,
+        "template.dropout": 0.2532917100504544
+      },
+      "model_parameters": null
+    }
+  },
+  "final_authorized_test": {
+    "selected_experiment": "E05_dropout_bn",
+    "run_id": "run_0efedf7eba79",
+    "accuracy": 0.5380859375,
+    "balanced_accuracy": 0.5380859375,
+    "macro_f1": 0.5479444130752649,
+    "per_class": {
+      "BPSK": {
+        "precision": 0.844559585492228,
+        "recall": 0.63671875,
+        "f1": 0.7260579064587973,
+        "support": 256
+      },
+      "QAM16": {
+        "precision": 0.3192771084337349,
+        "recall": 0.4140625,
+        "f1": 0.36054421768707484,
+        "support": 256
+      },
+      "QAM64": {
+        "precision": 0.5,
+        "recall": 0.4296875,
+        "f1": 0.46218487394957986,
+        "support": 256
+      },
+      "QPSK": {
+        "precision": 0.6164874551971327,
+        "recall": 0.671875,
+        "f1": 0.6429906542056075,
+        "support": 256
+      }
+    },
+    "snr_breakdown": [
+      {
+        "snr_db": "-10",
+        "n": 64,
+        "accuracy": 0.34375,
+        "macro_f1": 0.2966665074533541
+      },
+      {
+        "snr_db": "-8",
+        "n": 64,
+        "accuracy": 0.34375,
+        "macro_f1": 0.2796851574212894
+      },
+      {
+        "snr_db": "-6",
+        "n": 64,
+        "accuracy": 0.328125,
+        "macro_f1": 0.31790890269151134
+      },
+      {
+        "snr_db": "-4",
+        "n": 64,
+        "accuracy": 0.296875,
+        "macro_f1": 0.29510489510489507
+      },
+      {
+        "snr_db": "-2",
+        "n": 64,
+        "accuracy": 0.28125,
+        "macro_f1": 0.2506436918201624
+      },
+      {
+        "snr_db": "0",
+        "n": 64,
+        "accuracy": 0.40625,
+        "macro_f1": 0.41395180023228806
+      },
+      {
+        "snr_db": "2",
+        "n": 64,
+        "accuracy": 0.515625,
+        "macro_f1": 0.5186764455057139
+      },
+      {
+        "snr_db": "4",
+        "n": 64,
+        "accuracy": 0.609375,
+        "macro_f1": 0.5998812681571303
+      },
+      {
+        "snr_db": "6",
+        "n": 64,
+        "accuracy": 0.6875,
+        "macro_f1": 0.6675924085850556
+      },
+      {
+        "snr_db": "8",
+        "n": 64,
+        "accuracy": 0.765625,
+        "macro_f1": 0.7580217236467235
+      },
+      {
+        "snr_db": "10",
+        "n": 64,
+        "accuracy": 0.6875,
+        "macro_f1": 0.6514654040229488
+      },
+      {
+        "snr_db": "12",
+        "n": 64,
+        "accuracy": 0.71875,
+        "macro_f1": 0.6992468545100124
+      },
+      {
+        "snr_db": "14",
+        "n": 64,
+        "accuracy": 0.65625,
+        "macro_f1": 0.624792663476874
+      },
+      {
+        "snr_db": "16",
+        "n": 64,
+        "accuracy": 0.578125,
+        "macro_f1": 0.5145454545454545
+      },
+      {
+        "snr_db": "18",
+        "n": 64,
+        "accuracy": 0.71875,
+        "macro_f1": 0.702411014911015
+      },
+      {
+        "snr_db": "20",
+        "n": 64,
+        "accuracy": 0.671875,
+        "macro_f1": 0.6412498973474583
+      }
+    ],
+    "dsp_baseline": {
+      "model": "DSPFeatures+LogisticRegression",
+      "num_features": 10,
+      "accuracy": 0.509765625,
+      "balanced_accuracy": 0.509765625,
+      "macro_f1": 0.5030407070497986
+    }
+  },
+  "onnx": {
+    "opset": 18,
+    "size_bytes": 55689,
+    "parity_passed": true,
+    "max_abs_diff": 1.7881393432617188e-07,
+    "batch1_max_abs_diff": 5.960464477539063e-08
+  },
+  "latency_batch1_cpu": {
+    "run_id": "run_0efedf7eba79",
+    "device": "cpu",
+    "torch_num_threads": 4,
+    "batch_size": 1,
+    "warmup": 10,
+    "repetitions": 100,
+    "mean_ms": 0.20897393998893676,
+    "p50_ms": 0.20176149973849533,
+    "p95_ms": 0.2338119500564062,
+    "samples_per_second": 4785.285667930369
+  },
+  "exported_bundle_dir": "exports/experiments/run_0efedf7eba79",
+  "total_runtime_seconds": 146.31
+}

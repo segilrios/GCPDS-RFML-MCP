@@ -1,0 +1,1 @@
+{"name":"compact_cnn","input_shape":[2,128],"num_classes":4,"layers":[{"type":"Conv1d","out_channels":32,"kernel_size":7,"padding":3},{"type":"ReLU"},{"type":"Conv1d","out_channels":64,"kernel_size":5,"padding":2},{"type":"ReLU"},{"type":"AdaptiveAvgPool1d","output_size":1},{"type":"Flatten"},{"type":"Linear","out_features":4}]}

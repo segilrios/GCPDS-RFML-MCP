@@ -1,0 +1,1 @@
+{"max_parameters":250000,"max_runtime_seconds":7200,"max_batch_size":256,"max_epochs":20,"max_concurrent_runs":1,"max_window_length":4096,"max_layers":32,"device":"auto","seed":42}

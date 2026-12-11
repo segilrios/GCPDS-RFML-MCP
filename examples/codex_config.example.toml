@@ -1,0 +1,7 @@
+[mcp_servers.rfml-cnn]
+command = "/home/sergiog/Documentos/GCPDS-RFML-MCP/.venv/bin/python"
+args = ["-m", "rfml_mcp.server"]
+
+[mcp_servers.rfml-cnn.env]
+RFML_WORKSPACE = "/home/sergiog/Documentos/GCPDS-RFML-MCP/workspace"
+MPLBACKEND = "Agg"
